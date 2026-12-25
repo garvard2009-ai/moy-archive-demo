@@ -1,3 +1,4 @@
+(function(){
 'use strict';
 const $=s=>document.querySelector(s), app=$('#app'), nav=$('#nav'), dialog=$('#dialog');
 const paths={
@@ -116,4 +117,6 @@ if(d.ics){const r=visible().find(r=>r.id===d.ics);if(r)ics(r);return}if(d.export
 const timeout=(p,ms=3500)=>Promise.race([p,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Истекло время ожидания хранилища')),ms))]);
 (async()=>{try{db=await timeout(dbOpen());records=await timeout(dbGet());if(!Array.isArray(records)){records=seed();await timeout(dbSave())}}catch(e){storageMode='memory';records=seed();console.warn('Archive demo storage unavailable:',e?.name||'error')}
 try{render();clearTimeout(window.__archiveBoot);if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})}catch(e){clearTimeout(window.__archiveBoot);app.innerHTML='<div class="hero"><h1>Не удалось открыть приложение</h1><p>Попробуйте обновить страницу или открыть её в Safari. Исходные данные не изменены.</p><p><a href="./index.html">Повторить</a></p></div>';console.error(e)}
+})();
+
 })();
