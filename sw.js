@@ -1,4 +1,4 @@
-const CACHE='my-archive-standalone-demo-v3', SHELL=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='my-archive-standalone-demo-v4', SHELL=['./','./index.html','./style.css?v=4','./app.js?v=4','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const scope=new URL(self.registration.scope);
 const assets=new Set(SHELL.map(x=>new URL(x,scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
